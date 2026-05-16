@@ -2,6 +2,8 @@ backend:
   name: github
   repo: dzgreen/decap-pico-site
   branch: main
+  base_url: https://decap-pico-site.pages.dev
+  auth_endpoint: api/auth
 
 local_backend: true
 

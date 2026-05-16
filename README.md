@@ -49,3 +49,19 @@ repo: YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME
 with the GitHub repository that stores this site.
 
 Decap CMS commits content changes back to the repository. On static hosts such as Vercel or Cloudflare Pages, production login also needs a GitHub OAuth flow for Decap. The site itself does not need Clerk or a database.
+
+## Production CMS login
+
+GitHub login uses Cloudflare Pages Functions in `functions/api`.
+
+Create a GitHub OAuth App with:
+
+- Homepage URL: `https://decap-pico-site.pages.dev`
+- Authorization callback URL: `https://decap-pico-site.pages.dev/api/callback`
+
+Then set these Cloudflare Pages environment variables:
+
+- `GITHUB_CLIENT_ID`
+- `GITHUB_CLIENT_SECRET`
+
+For a private repository, also set `GITHUB_OAUTH_SCOPE` to `repo`. The default scope is `public_repo`.
