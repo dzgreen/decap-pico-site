@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/">
+    <link rel="stylesheet" href="css/pico.min.css">
+    <title>{{ title }} | Hello CMS</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><strong><a href="/">Hello CMS</a></strong></li>
+        </ul>
+        <ul>
+          {% for item in collections.page | sort(attribute="data.order") %}
+            <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+          {% endfor %}
+          <li><a href="/posts/">Posts</a></li>
+          <li><a href="/admin/">Admin</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      {{ content | safe }}
+    </main>
+    <footer>
+      <small>Built from Markdown content and editable through the CMS.</small>
+    </footer>
+  </body>
+</html>
